@@ -93,3 +93,5 @@ export interface MediaData {
      */
     video_title?: string;
 }
+
+export type PublicMediaData = Omit<MediaData, 'ig_id' | 'is_comment_enabled' | 'shortcode' | 'thumbnail_url'>;

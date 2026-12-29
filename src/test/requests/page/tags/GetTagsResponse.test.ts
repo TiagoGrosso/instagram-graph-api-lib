@@ -11,6 +11,12 @@ describe('GetTagsResponse', () => {
         paging: TestConstants.NO_CURSORS_PAGING,
     });
 
+    it('Does not expose private media fields', () => {
+        expect('getIgIds' in response).toBe(false);
+        expect('getCommentsEnabled' in response).toBe(false);
+        expect('getShortcodes' in response).toBe(false);
+    });
+
     it('Gets the cursors', () => {
         expect(response.getCursors()).toEqual(TestConstants.PAGING.cursors);
         expect(responseNoCursors.getCursors()).toBeUndefined();

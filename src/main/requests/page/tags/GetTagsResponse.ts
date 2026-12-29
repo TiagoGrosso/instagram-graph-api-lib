@@ -1,6 +1,6 @@
-import { MediaData } from '../../data/MediaData';
+import { PublicMediaData } from '../../data/MediaData';
 import { Cursors, PagingData } from '../../data/Paging';
-import { AbstractGetManyMediaResponse } from '../../AbstractGetManyMediaResponse';
+import { AbstractGetManyPublicMediaResponse } from '../../AbstractGetManyPublicMediaResponse';
 
 /**
  * Class to represent responses to a Get Tags request.
@@ -8,7 +8,7 @@ import { AbstractGetManyMediaResponse } from '../../AbstractGetManyMediaResponse
  * @author Tiago Grosso <tiagogrosso99@gmail.com>
  * @since 1.0.0
  */
-export class GetTagsResponse extends AbstractGetManyMediaResponse {
+export class GetTagsResponse extends AbstractGetManyPublicMediaResponse {
     /**
      * The cursors of the response.
      */
@@ -19,7 +19,7 @@ export class GetTagsResponse extends AbstractGetManyMediaResponse {
      *
      * @param body the body of the response.
      */
-    constructor(body: { data: MediaData[]; paging?: PagingData }) {
+    constructor(body: { data: PublicMediaData[]; paging?: PagingData }) {
         super(body.data);
         this.cursors = body.paging?.cursors;
     }
